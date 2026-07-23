@@ -69,6 +69,11 @@ impl<T: Field> ValueChannel<[T]> {
     pub fn subscribe_vec(&mut self) -> Subscription<'_, LastFn<[T], Vec<T>>> {
         self.subscribe_with(LastFn::<[T], Vec<T>>::new(clone_vec_some::<T>))
     }
+
+    /// Subscribe to array value updates and buffer them (no data loss with rapid updates).
+    pub fn subscribe_buffered_vec(&mut self) -> Subscription<'_, QueueFn<[T], Vec<T>>> {
+        self.subscribe_with(QueueFn::<[T], Vec<T>>::new(clone_vec_some::<T>))
+    }
 }
 
 impl<T: Field> ValueChannel<T> {
